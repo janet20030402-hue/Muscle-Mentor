@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: liftsync-preview
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn -c gunicorn_conf.py app:app
+    healthCheckPath: /healthz

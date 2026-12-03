@@ -1,0 +1,38 @@
+一、先建立GitHub儲存庫
+1. 登入github.com，右上角＋ → New repository。
+2. Repository name填liftsync-web，建議選Private。
+3. 勾選Add a README file，再按Create repository。
+4. 儲存庫頁面按Add file → Upload files。
+5. 解壓本包，打開LiftSync_Render_Ready資料夾，把「裡面的檔案與web、tests資料夾」拖進上傳區。
+   不要只上傳ZIP，不要把所有web裡的檔案攤平到第一層，也不要上傳原本整份本機專案。
+   上傳後第一層必須看得到app.py、requirements.txt、gunicorn_conf.py、PUBLIC_FILES.json、web資料夾。
+   本包少於100個檔案，每檔小於25MiB，可用GitHub瀏覽器上傳。
+6. 寫一行說明，例如Initial cloud preview，提交Commit changes。
+   你自己的新儲存庫可直接提交main；依GitHub當下介面完成。
+   Finder若沒顯示.gitignore、.python-version，可按Command+Shift+.顯示隱藏檔一併上傳；
+   即使漏了.python-version，也請依下一段在Render明確設定PYTHON_VERSION。
+
+二、Render連接GitHub
+1. 回到Render，New → Web Service。
+2. 選Git Provider，不選Existing Image。
+3. 按Connect GitHub／連接GitHub，授權只有liftsync-web這一個儲存庫即可。
+4. 選liftsync-web。
+5. 設定：
+   Name：liftsync-web（可改）
+   Branch：main
+   Language：Python 3
+   Root Directory：留空
+   Build Command：pip install -r requirements.txt
+   Start Command：gunicorn -c gunicorn_conf.py app:app
+   Instance Type：Free
+   Health Check Path：/healthz
+   Environment：新增PYTHON_VERSION，值填3.12.14
+6. 確認是Free方案後，按Deploy Web Service，等待Live。
+7. 點Render給的https://...onrender.com網址。
+   開啟後可先看示意流程、進影片標註選自己的檔案；桌面Chrome可另外授權USB裝置。
+
+三、部署前要知道
+GitHub Private保護程式庫，不會讓Render網站自動變私人。此版尚無登入、共享歷史或雲端影片儲存。
+瀏覽器匯入自己的資料不會自動上傳。換電腦看不到另一台的歷史，需用JSON／資料包匯入。
+M5 Wi-Fi量測及模型訓練仍用原本的本機版；線上版有清楚提示，未公開本機接收API。
+免費服務可能休眠，第一次打開要等待。請保留原始影片及資料包備份。
