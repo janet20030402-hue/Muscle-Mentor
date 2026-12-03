@@ -1,0 +1,19 @@
+{
+  "texts": {
+    "imuExample": "範例未提供",
+    "emgHelp": "連接肌電裝置後，即可預覽訊號。",
+    "imuHelp": "顯示裝置相對傾角，連線後即可查看。",
+    "connectEmg": "連接 EMG",
+    "connectImu": "連接 IMU",
+    "cnnExample": "範例未提供",
+    "cnnImport": "匯入肱二頭肌特徵 CSV",
+    "cnnDownload": "下載候選紀錄"
+  },
+  "theme": {
+    "background": "#10131c",
+    "panel": "#1a1f2b",
+    "accent": "#caff32",
+    "imu": "#68c7ee",
+    "fontSize": 16
+  }
+}
