@@ -1,0 +1,10 @@
+export const ROW_PLAN=[{t:0,phase:'initial_still',rep:0,label:'開始：靜止不動10秒'},...Array.from({length:5},(_,i)=>[{t:10+i*10,phase:'action',rep:i+1,label:`第${i+1}次：划船動作7秒`},{t:17+i*10,phase:'rest',rep:i+1,label:`第${i+1}次：休息3秒`}]).flat(),{t:60,phase:'final_still',rep:5,label:'五次循環完成：靜止不動10秒'},{t:70,phase:'complete',rep:5,label:'全部完成'}];
+export function rowingPhase(t){t=Math.max(0,t);if(t>=70)return {phase:'complete',rep:5,remaining:0};if(t<10)return {phase:'initial_still',rep:0,remaining:Math.ceil(10-t)};if(t>=60)return {phase:'final_still',rep:5,remaining:Math.ceil(70-t)};const u=(t-10)%10,rep=Math.floor((t-10)/10)+1;return {phase:u<7?'action':'rest',rep,remaining:Math.ceil((u<7?7:10)-u)};}
+export class RowingCues{
+ constructor({onCue=()=>{},onComplete=()=>{}}={}){this.onCue=onCue;this.onComplete=onComplete;this.ctx=null;this.timers=[];this.nodes=[];this.active=false;}
+ async unlock(){const Audio=globalThis.AudioContext??globalThis.webkitAudioContext;if(!Audio)throw Error('此瀏覽器不支援提示音，請使用Chrome');this.ctx??=new Audio();await this.ctx.resume();if(this.ctx.state!=='running')throw Error('提示音未啟用，請先按測試提示音');}
+ tone(at,hz,count=1){for(let i=0;i<count;i++){const o=this.ctx.createOscillator(),g=this.ctx.createGain(),t=at+i*.24;o.frequency.value=hz;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.01);g.gain.linearRampToValueAtTime(0,t+.16);o.connect(g);g.connect(this.ctx.destination);o.start(t);o.stop(t+.18);this.nodes.push(o);o.onended=()=>{o.disconnect();g.disconnect();};}}
+ async test(){await this.unlock();this.tone(this.ctx.currentTime+.03,880,2);}
+ start(){this.stop();this.active=true;const base=this.ctx.currentTime+.03;for(const cue of ROW_PLAN){this.tone(base+cue.t,cue.phase==='action'?880:cue.phase==='rest'?440:cue.phase==='complete'?1100:600,cue.phase==='action'?2:cue.phase==='complete'?3:1);this.timers.push(setTimeout(()=>{if(!this.active)return;this.onCue(cue);if(cue.phase==='complete')this.onComplete();},cue.t*1000+30));}}
+ stop(preserveSound=false){this.active=false;this.timers.forEach(clearTimeout);this.timers=[];if(!preserveSound)for(const n of this.nodes){try{n.stop();}catch{}}this.nodes=[];}
+}
