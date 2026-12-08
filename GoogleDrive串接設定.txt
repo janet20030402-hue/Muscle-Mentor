@@ -1,0 +1,34 @@
+Google Drive 串接版：程式已加入，需部署與帳戶設定後才能實際使用。
+
+Google Cloud（同一個專案）
+1. OAuth類型：網頁應用程式。
+2. 重新導向URI：https://muscle-mentor.onrender.com/auth/google/callback
+3. JavaScript來源：https://muscle-mentor.onrender.com
+4. API程式庫啟用 Google Drive API 與 Google Picker API。
+5. 建立供選檔器使用的API金鑰；這與OAuth用戶端密鑰不同。
+   API金鑰應限制 HTTP參照網址 https://muscle-mentor.onrender.com/*，API限制為Google Picker API。
+6. Google Auth Platform「資料存取權」加入範圍 https://www.googleapis.com/auth/drive.file。
+7. 目標對象的測試使用者加入要授權的帳號。測試模式與使用期限以Google控制台提示為準。
+
+Render Environment（值不要貼到聊天/GitHub）
+GOOGLE_CLIENT_ID=OAuth用戶端ID
+GOOGLE_CLIENT_SECRET=新用戶端密鑰
+GOOGLE_REDIRECT_URI=https://muscle-mentor.onrender.com/auth/google/callback
+GOOGLE_PICKER_API_KEY=選檔器用API金鑰（會送至瀏覽器，務必設定限制）
+GOOGLE_PROJECT_NUMBER=Google專案「數字編號」，不是muscle-mentor-517103文字ID
+SESSION_ENCRYPTION_KEY=執行以下命令產生並自行保存
+python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
+
+操作
+開 /drive.html → 連接Google Drive → Google同意 → 選擇檔案。
+先選影片，再選該次錄製匯出的標註專案JSON；單一Session專案會連同影片帶進工作台。
+影片需人工核對檔名、內容與同步點；此路徑未驗證本機原影片SHA256。
+ZIP不能直接播放；先解壓上傳MOV與JSON。原始CSV仍可在工作台另行匯入。
+OAuth授權使用drive.file範圍，手動貼資料夾或檔案ID不會自動取得讀取權。
+授權暫存於HttpOnly加密cookie，最長約一小時，再連線；不寫入Render免費磁碟。
+
+已完成範圍：OAuth登入、PKCE/state檢查、Drive選檔、列出已授權檔案、串流播放、JSON匯入。
+尚未完成：Drive自動上傳、跨人共享索引、免費共享標註資料庫、雲端訓練。
+本儲存庫沿用原本Free服務設定，不新增付費磁碟。請更新現有服務，不另外建立Blueprint。
+免費Render必須另外接持久資料庫後才能永久共享標註。單靠這份Drive串接不會補齊此功能。
+實際Google登入/Picker/影片播放需在部署後以真實帳戶測試，目前不能宣稱線上已連通。

@@ -6,6 +6,7 @@ export const toSensor=(sync,t)=>(t-sync.offset)/sync.scale;
 const stats=arr=>{const mean=arr.reduce((s,x)=>s+x,0)/arr.length;return {mean,sd:Math.sqrt(arr.reduce((s,x)=>s+(x-mean)**2,0)/arr.length),range:arr.reduce((m,x)=>Math.max(m,x),-Infinity)-arr.reduce((m,x)=>Math.min(m,x),Infinity),max:arr.reduce((m,x)=>Math.max(m,x),-Infinity)};};
 export function features(s,clip,mode){
  const names=FEATURE_NAMES[mode];if(!names)throw Error('未知特徵模式');validateRange(clip.start,clip.end,s.duration);
+ const exclusions=s.analysis_exclusions??[];if(!Array.isArray(exclusions))throw Error('分析排除範圍格式不符');for(const e of exclusions){if(!e)throw Error('分析排除範圍格式不符');validateRange(e.start,e.end,s.duration);if(clip.start<e.end&&clip.end>e.start)throw Error('區間含已標記排除事件：'+(e.reason??'待確認行為'));}
  if(!s.sync?.confirmed)throw Error('尚未確認影片同步');
  if(s.source!=='real'&&s.source!=='file_declared')throw Error('示意／來源未確認資料不參與模型');
  const out={duration_s:clip.end-clip.start};
