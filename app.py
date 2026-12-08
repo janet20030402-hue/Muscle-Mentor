@@ -11,7 +11,7 @@ SHARED_ENABLED=os.environ.get('SHARED_STORAGE_ENABLED','0')=='1'
 
 def app(e,start):
  method=e.get('REQUEST_METHOD','GET');path=unquote(e.get('PATH_INFO','/'));head=method=='HEAD'
- headers=[('Cache-Control','no-store'),('X-Content-Type-Options','nosniff'),('Referrer-Policy','same-origin'),('Content-Security-Policy',"default-src 'self'; script-src 'self' https://apis.google.com;  style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' https://www.googleapis.com https://accounts.google.com; frame-src https://docs.google.com https://drive.google.com; object-src 'none'; frame-ancestors 'self'")]
+ headers=[('Cache-Control','no-store'),('X-Content-Type-Options','nosniff'),('Referrer-Policy','strict-origin-when-cross-origin'),('Content-Security-Policy',"default-src 'self'; script-src 'self' https://apis.google.com;  style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' https://www.googleapis.com https://accounts.google.com; frame-src https://docs.google.com https://drive.google.com; object-src 'none'; frame-ancestors 'self'")]
  def reply(code,obj,extra=[]):
   raw=json.dumps(obj,ensure_ascii=False).encode();start(code,headers+[('Content-Type','application/json; charset=utf-8'),('Content-Length',str(len(raw)))]+extra);return [] if head else [raw]
  def cookie_value():
