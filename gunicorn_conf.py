@@ -5,3 +5,6 @@ threads = 4
 timeout = 30
 accesslog = '-'
 errorlog = '-'
+
+# Log the path only: OAuth callback query strings contain temporary credentials.
+access_log_format = '%(h)s %(l)s %(u)s %(t)s "%(m)s %(U)s %(H)s" %(s)s %(b)s'

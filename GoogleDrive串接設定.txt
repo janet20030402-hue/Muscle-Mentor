@@ -6,7 +6,7 @@ Google Cloud（同一個專案）
 3. JavaScript來源：https://muscle-mentor.onrender.com
 4. API程式庫啟用 Google Drive API 與 Google Picker API。
 5. 建立供選檔器使用的API金鑰；這與OAuth用戶端密鑰不同。
-   API金鑰應限制 HTTP參照網址 https://muscle-mentor.onrender.com/*，API限制為Google Picker API。
+   API金鑰應限制 HTTP參照網址 https://muscle-mentor.onrender.com/* 與 https://docs.google.com/*，API限制為Google Picker API及Google Drive API。
 6. Google Auth Platform「資料存取權」加入範圍 https://www.googleapis.com/auth/drive.file。
 7. 目標對象的測試使用者加入要授權的帳號。測試模式與使用期限以Google控制台提示為準。
 
